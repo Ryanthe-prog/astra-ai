@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b18"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="astra.svg">
+<title>Astra — Offline AI</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header><div class="orb" id="orb"><span>✦</span></div><div><h1>ASTRA</h1><p id="status">Your private, local AI</p></div><button id="settingsBtn" class="iconbtn" aria-label="Settings">⚙</button></header>
+<main id="chat"><section class="welcome" id="welcome"><div class="bigorb">✦</div><h2>Hello, I'm Astra.</h2><p>Your personal AI. Once the model is downloaded, conversations run on this device.</p><div class="chips"><button data-prompt="Help me learn something interesting.">Teach me something</button><button data-prompt="Help me write a small Python program.">Help me code</button><button data-prompt="Give me a creative story idea.">Be creative</button></div></section><div id="messages"></div></main>
+<div class="thinking" id="thinking" hidden><span class="dots">•••</span> Astra is thinking</div>
+<form id="composer"><textarea id="prompt" rows="1" placeholder="Message Astra…" enterkeyhint="send"></textarea><button id="send" type="submit">↑</button></form>
+<footer><span id="engineState">AI not loaded</span><button id="voiceBtn">🎙 Voice</button><button id="speakBtn">🔊 Speak</button></footer>
+</div>
+<dialog id="settings"><form method="dialog"><div class="dialoghead"><h2>Astra settings</h2><button class="iconbtn">✕</button></div>
+<label>Personality<select id="personality"><option value="warm">Warm and helpful</option><option value="precise">Precise and analytical</option><option value="creative">Creative and imaginative</option><option value="tutor">Patient teacher</option></select></label>
+<label>Response style<select id="style"><option value="balanced">Balanced</option><option value="brief">Brief</option><option value="detailed">Detailed</option></select></label>
+<label class="check"><input type="checkbox" id="memoryToggle" checked> Save memory notes on this device</label>
+<div class="memorybox"><label>Things Astra should remember<textarea id="memory" rows="4" placeholder="Your preferences, goals, projects…"></textarea></label><button type="button" id="saveMemory">Save memory</button></div>
+<button type="button" id="clearChat" class="danger">Clear conversation</button><p class="small">Memory and chat history stay in this browser on this device. They are not sent to an AI service.</p></form></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
